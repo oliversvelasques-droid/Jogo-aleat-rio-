@@ -54,7 +54,6 @@ for sgn in(-1,1):
         for t in (0,.5):
             y=ys[i]+(ys[i+1]-ys[i])*t;w=W[i]+(W[i+1]-W[i])*t;z=Z[i]+(Z[i+1]-Z[i])*t
             bar('Pilar',(sgn*w,y,z),(sgn*w,y,z+1.1),.05,'dark')
-    box('MuroCasco',(sgn*W[4],0,.25),(.04,6.0,.28),'dark')
 dv=[];df=[]
 for r in rings:dv+= [(r[0][0]*.98,r[0][1],r[0][2]+.03),(r[6][0]*.98,r[6][1],r[6][2]+.03)]
 for i in range(len(rings)-1):df.append((2*i,2*i+1,2*i+3,2*i+2))
