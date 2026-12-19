@@ -66,7 +66,7 @@ def build(i,sp):
             prev=p
         reg(bar('Haste',(0,0,.19),(0,0,.28),.03,f'gd{i}',v=6))
     else:
-        reg(blade(L,w,0,bl,taper=.8))
+        reg(blade(L,w,0,bl,taper=.62))
         if st=='serrilhada':
             for k in range(6):
                 z=.3+k*L/7;reg(bar('Dente',(w,0,z),(w+.045,0,z-.035),.014,bl,v=4))
@@ -81,5 +81,5 @@ export(outbase()+'.glb')
 # visual de teste: grade 6x3
 sc=bpy.context.scene
 for i in range(len(SW)):
-    r=bpy.data.objects['sw%d'%i];r.location=((i%6)*.55-1.4,0,-(i//6)*1.4+1.2)
-preview(outbase(),[('grade',(0,-5.2,.2),(0,0,.1),50)],bg=(.12,.14,.2,1),res=(1100,560))
+    r=bpy.data.objects['sw%d'%i];r.location=((i%6)*.9-2.2,0,-(i//6)*1.5+1.3)
+preview(outbase(),[('grade',(0,-11,-.3),(0,0,-.2),50)],bg=(.12,.14,.2,1),res=(1100,560))
