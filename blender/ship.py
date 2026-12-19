@@ -121,7 +121,7 @@ out=sys.argv[sys.argv.index('--')+1]
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.export_scene.gltf(filepath=out+'.glb',export_format='GLB',use_selection=False)
 # ---------- renderizar ----------
-sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=24;sc.cycles.device='CPU'
+sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=24;sc.cycles.device='CPU';sc.cycles.use_denoising=False
 sc.render.resolution_x=900;sc.render.resolution_y=640;sc.render.film_transparent=False
 w=bpy.data.worlds.new('w');w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.55,.78,1,1);sc.world=w
 bpy.ops.mesh.primitive_plane_add(size=80,location=(0,0,-2.0));o=bpy.context.object;o.data.materials.append(M['blue'])
