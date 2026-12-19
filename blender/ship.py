@@ -39,27 +39,30 @@ for i in range(len(rings)-1):
         a=i*n+j;F.append((a,a+1,a+1+n,a+n))
 F.append(tuple(range(n-1,-1,-1)))  # popa
 hull=mesh('Casco',V,F,'wood')
-# bordas / amuradas
-def side_rail(sgn):
-    pts=[(sgn*w,y,z) for y,w,z in zip(ys,W,Z)]
-    for i in range(len(pts)-1):
-        a=Vector(pts[i]);b=Vector(pts[i+1]);mid=(a+b)/2;L=(b-a).length
-        o=box('Amurada',mid+Vector((0,0,.55)),(.07,L/2+.02,.55),'dark')
-        o.rotation_euler=(math.atan2((b.z-a.z),(b.y-a.y)),0,0)
-        # corrimão
-        t=box('Corrimao',mid+Vector((0,0,1.12)),(.12,L/2+.03,.05),'gold');t.rotation_euler=o.rotation_euler
-side_rail(-1);side_rail(1)
-# convés (tábuas)
-for i in range(len(ys)-1):
-    y0,y1=ys[i],ys[i+1];w=(W[i]+W[i+1])/2*.97;z=(Z[i]+Z[i+1])/2
-    o=box('Convés',(0,(y0+y1)/2,z+.03),(w,(y1-y0)/2,.04),'deck')
-    o.rotation_euler=(math.atan2(Z[i+1]-Z[i],y1-y0),0,0)
-# faixa dourada no casco
+# bordas / amuradas / convés
+def bar(n,a,b,r,m):
+    a=Vector(a);b=Vector(b);d=b-a
+    bpy.ops.mesh.primitive_cylinder_add(vertices=8,radius=r,depth=d.length,location=(a+b)/2)
+    o=bpy.context.object;o.name=n;o.rotation_euler=d.to_track_quat('Z','Y').to_euler();return finish(o,m)
 for sgn in(-1,1):
     for i in range(len(ys)-1):
-        a=Vector((sgn*W[i]*1.003,ys[i],Z[i]-.25));b=Vector((sgn*W[i+1]*1.003,ys[i+1],Z[i+1]-.25))
-        mid=(a+b)/2;L=(b-a).length
-        o=box('Faixa',mid,(.03,L/2,.07),'gold');o.rotation_euler=(math.atan2(b.z-a.z,b.y-a.y),0,0)
+        p0=(sgn*W[i],ys[i],Z[i]);p1=(sgn*W[i+1],ys[i+1],Z[i+1])
+        bar('Corrimao',(p0[0],p0[1],p0[2]+1.1),(p1[0],p1[1],p1[2]+1.1),.07,'gold')
+        bar('Barra',(p0[0],p0[1],p0[2]+.6),(p1[0],p1[1],p1[2]+.6),.045,'dark')
+        bar('Faixa',(p0[0]*1.004,p0[1],p0[2]-.25),(p1[0]*1.004,p1[1],p1[2]-.25),.06,'gold')
+    for i in range(len(ys)-1):
+        for t in (0,.5):
+            y=ys[i]+(ys[i+1]-ys[i])*t;w=W[i]+(W[i+1]-W[i])*t;z=Z[i]+(Z[i+1]-Z[i])*t
+            bar('Pilar',(sgn*w,y,z),(sgn*w,y,z+1.1),.05,'dark')
+    box('MuroCasco',(sgn*W[4],0,.25),(.04,6.0,.28),'dark')
+dv=[];df=[]
+for r in rings:dv+= [(r[0][0]*.98,r[0][1],r[0][2]+.03),(r[6][0]*.98,r[6][1],r[6][2]+.03)]
+for i in range(len(rings)-1):df.append((2*i,2*i+1,2*i+3,2*i+2))
+mesh('Convés',dv,df,'deck')
+for i in range(len(ys)-1):
+    for k in range(-5,6):
+        x0=k*.5;a=(x0,ys[i],Z[i]+.05);b=(x0,ys[i+1],Z[i+1]+.05)
+        if abs(x0)<min(W[i],W[i+1])*.95:bar('Tabua',a,b,.012,'dark')
 # janelas e castelo de popa
 box('Cabine',(0,-4.6,1.35),(2.2,1.45,.8),'wood');box('TetoCabine',(0,-4.6,2.2),(2.45,1.65,.09),'dark')
 box('PopaConvés',(0,-5.3,1.65),(2.0,.4,.15),'deck')
