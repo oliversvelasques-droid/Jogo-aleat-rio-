@@ -17,7 +17,7 @@ const RN=['Comum','Incomum','Rara','Épica','Lendária','Mítica'],RC=['#cfd6e0'
 const PN={tiro:'Disparo',explosao:'Explosão',investida:'Investida',cura:'Cura',escudo:'Escudo',chuva:'Chuva',raio:'Raio',puxar:'Atração',congelar:'Congelamento',veneno:'Veneno'};
 const fresh=()=>({coins:200,lv:1,xp:0,ship:1,own:[],eq:-1,stock:[],sw:0,swords:[0],ch:{nome:'Marujo',pele:'#c98e65',roupa:'#1f9e8f',cabelo:'#2a1b12',chapeu:1,olho:'#3a2a1a'}});
 let S=fresh();try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem('rdm3d'))||{})}catch(e){}
-let demo=false;const save=()=>{if(!demo)try{localStorage.setItem('rdm3d',JSON.stringify(S))}catch(e){}};
+const BUILD=0;let UPD='';let demo=false;const save=()=>{if(!demo)try{localStorage.setItem('rdm3d',JSON.stringify(S))}catch(e){}};
 let z=0,hp=100,sp=0,E=[],fx=[],walk=false,paused=true,swingT=0,page=undefined,sail_=null,shots=[],punch=0,punchTo=null,punchHit=null,cdA=0,cdP=0,tr=0,trCd=0,third=0,cut=0,shield=0,msgT=0,len=30,T=0;
 const fruit=()=>FR[S.eq]||null,maxHp=()=>100+S.lv*12,atk=()=>(9+S.lv*2)*(1+(fruit()?.r||0)*.35)*(tr>0?2+fruit().r*.3:1);
 const say=t=>{$('msg').textContent=t;msgT=2.5};
@@ -496,7 +496,7 @@ function card(t,sub,color,label,off,fn){const d=el('div','',null,'card'),a=docum
 const desc=f=>RN[f.r]+' · Poder: '+PN[f.p]+' · Super «'+f.sn+'»: '+f.sd+' ('+PN[f.s]+')'+(f.f?' · Transforma':'');
 function roll(){let r=Math.random()*100,k=0;while(k<5&&(r-=W[k])>=0)k++;const l=FR.map((f,i)=>i).filter(i=>FR[i].r===k);return l[Math.random()*l.length|0]}
 function menu(p){page=p;paused=true;walk=false;const m=$('menu');m.style.display='flex';m.innerHTML='';m.style.background=PV.includes(p)?'linear-gradient(#0000 0 44%,#081a33 52%)':'#081a33ee';m.style.paddingTop=PV.includes(p)?'52vh':'16px';
- if(!p){el('h1','levelspiece.io');el('button',S.eq<0?'Jogar':'Continuar',()=>{m.style.display='none';page=undefined;paused=false});el('button','Personagem',()=>menu('ch'));el('button','Loja de frutas',()=>menu('shop'));el('button','Loja de espadas',()=>menu('swshop'));el('button','Minhas espadas',()=>menu('swown'));el('button','Minhas frutas',()=>menu('own'));el('button','Todas as '+FR.length+' frutas',()=>menu('all'));
+ if(!p){el('h1','levelspiece.io');el('button',S.eq<0?'Jogar':'Continuar',()=>{m.style.display='none';page=undefined;paused=false});if(UPD)el('button','⬇ Nova versão disponível: atualizar',()=>{location.href=UPD});el('button','Personagem',()=>menu('ch'));el('button','Loja de frutas',()=>menu('shop'));el('button','Loja de espadas',()=>menu('swshop'));el('button','Minhas espadas',()=>menu('swown'));el('button','Minhas frutas',()=>menu('own'));el('button','Todas as '+FR.length+' frutas',()=>menu('all'));
   el('button',demo?'Modo demonstração ligado':'Modo demonstração (precisa de código)',()=>{if(!demo)menu('code')});el('button','Inimigos ('+FOES.length+')',()=>menu('foes'));return}
  el('button','◀ Voltar',()=>menu());
  if(p==='code'){el('h1','Código de acesso');const i=el('input');i.type='password';i.placeholder='Digite o código';i.autocomplete='off';el('button','Entrar',()=>{if(tries>=5){i.value='';i.placeholder='Muitas tentativas. Feche o jogo.';return}if(!checkCode(i.value)){tries++;i.value='';i.placeholder='Código errado';return}save();demo=true;S.coins=999999;S.own=FR.map((f,i)=>i);S.swords=SW.map((s,i)=>i);menu('own')})}
@@ -513,4 +513,5 @@ function menu(p){page=p;paused=true;walk=false;const m=$('menu');m.style.display
  if(p==='all'){el('h1','Catálogo');FR.forEach(f=>card('Fruta '+f.n,desc(f),RC[f.r]))}}
 let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;T+=paused?dt:0;step(dt);msgT-=dt;if(msgT<=0)$('msg').textContent='';draw();hud();requestAnimationFrame(loop)}
 newShip();hp=maxHp();menu();requestAnimationFrame(loop);
+try{fetch('https://api.github.com/repos/oliversvelasques-droid/Jogo-aleat-rio-/releases/latest').then(r=>r.json()).then(j=>{const n=parseInt(String(j.tag_name).replace(/\D/g,''));if(n>BUILD&&j.assets&&j.assets[0]){UPD=j.assets[0].browser_download_url;if(paused&&!page)menu()}}).catch(()=>{})}catch(e){};
 </script></body></html>
