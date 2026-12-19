@@ -45,7 +45,7 @@ def side_rail(sgn):
     for i in range(len(pts)-1):
         a=Vector(pts[i]);b=Vector(pts[i+1]);mid=(a+b)/2;L=(b-a).length
         o=box('Amurada',mid+Vector((0,0,.55)),(.07,L/2+.02,.55),'dark')
-        o.rotation_euler=(-math.atan2((b.z-a.z),(b.y-a.y)),0,0)
+        o.rotation_euler=(math.atan2((b.z-a.z),(b.y-a.y)),0,0)
         # corrimão
         t=box('Corrimao',mid+Vector((0,0,1.12)),(.12,L/2+.03,.05),'gold');t.rotation_euler=o.rotation_euler
 side_rail(-1);side_rail(1)
@@ -53,13 +53,13 @@ side_rail(-1);side_rail(1)
 for i in range(len(ys)-1):
     y0,y1=ys[i],ys[i+1];w=(W[i]+W[i+1])/2*.97;z=(Z[i]+Z[i+1])/2
     o=box('Convés',(0,(y0+y1)/2,z+.03),(w,(y1-y0)/2,.04),'deck')
-    o.rotation_euler=(-math.atan2(Z[i+1]-Z[i],y1-y0),0,0)
+    o.rotation_euler=(math.atan2(Z[i+1]-Z[i],y1-y0),0,0)
 # faixa dourada no casco
 for sgn in(-1,1):
     for i in range(len(ys)-1):
         a=Vector((sgn*W[i]*1.003,ys[i],Z[i]-.25));b=Vector((sgn*W[i+1]*1.003,ys[i+1],Z[i+1]-.25))
         mid=(a+b)/2;L=(b-a).length
-        o=box('Faixa',mid,(.03,L/2,.07),'gold');o.rotation_euler=(-math.atan2(b.z-a.z,b.y-a.y),0,0)
+        o=box('Faixa',mid,(.03,L/2,.07),'gold');o.rotation_euler=(math.atan2(b.z-a.z,b.y-a.y),0,0)
 # janelas e castelo de popa
 box('Cabine',(0,-4.6,1.35),(2.2,1.45,.8),'wood');box('TetoCabine',(0,-4.6,2.2),(2.45,1.65,.09),'dark')
 box('PopaConvés',(0,-5.3,1.65),(2.0,.4,.15),'deck')
