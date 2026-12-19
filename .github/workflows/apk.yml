@@ -1,0 +1,33 @@
+name: Gerar APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm install
+      - run: npx cap add android
+      - name: Tela cheia e sem rotação
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's/android:exported="true"/android:exported="true" android:screenOrientation="portrait"/' $M
+          S=android/app/src/main/res/values/styles.xml
+          sed -i 's#<item name="android:background">@null</item>#<item name="android:background">@null</item><item name="android:windowFullscreen">true</item>#' $S
+      - run: npx cap sync android
+      - name: Compilar
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: levelspiece-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
