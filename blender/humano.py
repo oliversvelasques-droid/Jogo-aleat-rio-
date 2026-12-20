@@ -31,39 +31,37 @@ def join(name,objs):
 P={}
 # --- tronco (origem = quadril) ---
 t=[]
-t.append(loft('t1',[(-.16,.22,.17),(-.1,.25,.19),(0,.25,.19)],'pants',10))
-t.append(loft('t2',[(0,.256,.2),(.09,.256,.2)],'detail',10))
-t.append(loft('t3',[(.09,.235,.18),(.24,.255,.19),(.4,.31,.215),(.54,.325,.215),(.6,.25,.17)],'cloth',10))
+t.append(loft('t1',[(-.16,.22,.17),(-.1,.25,.19),(0,.25,.19)],'pants',8))
+t.append(loft('t2',[(0,.256,.2),(.09,.256,.2)],'detail',8))
+t.append(loft('t3',[(.09,.235,.18),(.24,.255,.19),(.4,.31,.215),(.54,.325,.215),(.6,.25,.17)],'cloth',8))
 t.append(blk('buckle',(0,.205,.045),(.06,.03,.05),'buckle'))
-t.append(blob('yoke',(0,0,.56),(.34,.14,.1),'cloth',10,5))
+t.append(blob('yoke',(0,0,.56),(.34,.14,.1),'cloth',8,4))
 P['Torso']=join('Torso',t)
 # --- cabeça (origem = centro da cabeça) + pescoço ---
 h=[]
-h.append(loft('neck',[(-.5,.1,.1),(-.35,.088,.088),(-.18,.09,.09)],'skin',8))
-h.append(loft('collar',[(-.52,.135,.135),(-.46,.12,.12)],'detail',10))
-h.append(blob('skull',(0,0,0),(.24,.23,.26),'skin',10,7))
-h.append(blob('chin',(0,.09,-.17),(.12,.11,.09),'skin',8,4))
-h.append(blob('cheekL',(.13,.14,-.05),(.07,.07,.07),'skin',6,4))
-h.append(blob('cheekR',(-.13,.14,-.05),(.07,.07,.07),'skin',6,4))
+h.append(loft('neck',[(-.5,.1,.1),(-.18,.09,.09)],'skin',6))
+h.append(loft('collar',[(-.52,.135,.135),(-.46,.12,.12)],'detail',8))
+h.append(blob('skull',(0,0,0),(.24,.23,.26),'skin',8,6))
+h.append(blob('chin',(0,.09,-.17),(.12,.11,.09),'skin',6,4))
 P['Head']=join('Head',h)
 # --- braço: origem no ombro, vai para baixo ---
 a=[]
-a.append(blob('delt',(0,0,0),(.12,.12,.12),'cloth',8,5))
-a.append(loft('up',[(0,.1,.1),(-.14,.092,.092),(-.28,.08,.08)],'cloth',8))
-a.append(loft('cuff',[(-.25,.088,.088),(-.28,.088,.088)],'detail',8))
+a.append(blob('delt',(0,0,0),(.12,.12,.12),'cloth',6,4))
+a.append(loft('up',[(0,.1,.1),(-.14,.092,.092),(-.28,.08,.08)],'cloth',6))
+a.append(loft('cuff',[(-.25,.088,.088),(-.28,.088,.088)],'detail',6))
 P['ArmUp']=join('ArmUp',a)
 f=[]
-f.append(loft('fore',[(0,.075,.075),(-.14,.07,.07),(-.26,.06,.06)],'skin',8))
-f.append(blob('palm',(0,.012,-.3),(.065,.05,.06),'skin',8,4))
-for i,x in enumerate((-.04,-.013,.013,.04)):f.append(blk('f%d'%i,(x,.05,-.34),(.012,.016,.032),'skin'))
+f.append(loft('fore',[(0,.075,.075),(-.14,.07,.07),(-.26,.06,.06)],'skin',6))
+f.append(blob('palm',(0,.012,-.3),(.065,.05,.06),'skin',6,3))
+f.append(blk('fing',(0,.05,-.34),(.05,.02,.032),'skin'))
 f.append(blk('th',(.07,.02,-.3),(.018,.02,.035),'skin'))
 P['ArmLow']=join('ArmLow',f)
 # --- perna: origem no quadril ---
-l=[loft('thigh',[(0,.125,.125),(-.2,.115,.115),(-.42,.095,.095)],'pants',8),blob('knee',(0,.02,-.42),(.1,.1,.09),'pants',8,4)]
+l=[loft('thigh',[(0,.125,.125),(-.42,.095,.095)],'pants',6),blob('knee',(0,.02,-.42),(.1,.1,.09),'pants',6,3)]
 P['LegUp']=join('LegUp',l)
-b=[loft('calf',[(0,.095,.095),(-.15,.085,.085),(-.24,.075,.075)],'pants',8),
-   loft('shaft',[(-.2,.1,.1),(-.3,.108,.108),(-.38,.11,.11)],'boot',8),
-   blob('foot',(0,.07,-.4),(.115,.2,.085),'boot',8,5),
+b=[loft('calf',[(0,.095,.095),(-.24,.075,.075)],'pants',6),
+   loft('shaft',[(-.2,.1,.1),(-.3,.108,.108),(-.38,.11,.11)],'boot',6),
+   blob('foot',(0,.07,-.4),(.115,.2,.085),'boot',6,4),
    blk('sole',(0,.08,-.485),(.12,.215,.018),'detail'),
    blk('toecap',(0,.24,-.42),(.1,.05,.05),'boot')]
 P['LegLow']=join('LegLow',b)
