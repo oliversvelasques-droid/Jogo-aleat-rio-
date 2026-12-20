@@ -23,7 +23,7 @@ def sph(n,loc,sc,m,seg=12,rings=8):
     bpy.ops.mesh.primitive_uv_sphere_add(location=loc,segments=seg,ring_count=rings);o=bpy.context.object;o.name=n;o.scale=sc;bpy.ops.object.transform_apply(scale=True);return finish(o,m)
 def mesh(n,verts,faces,m,smooth=False):
     me=bpy.data.meshes.new(n);me.from_pydata(verts,[],faces);me.update();o=bpy.data.objects.new(n,me);bpy.context.collection.objects.link(o);return finish(o,m,smooth)
-def bar(n,a,b,r,m,v=6):
+def bar(n,a,b,r,m,v=4):
     a=Vector(a);b=Vector(b);d=b-a
     bpy.ops.mesh.primitive_cylinder_add(vertices=v,radius=r,depth=d.length,location=(a+b)/2)
     o=bpy.context.object;o.name=n;o.rotation_euler=d.to_track_quat('Z','Y').to_euler();return finish(o,m)
