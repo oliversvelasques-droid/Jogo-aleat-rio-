@@ -52,7 +52,8 @@ rep(" for(const e of E.concat(ghosts)){const s=e.size;if(behind(e.z,75))continue
 rep("  human(e.look,{walk:e.moving?1:0,phase:e.z*3+(e.x||0),swing","  if(e.beast)beast(e.fruit.f,e.fruit.c,{walk:e.moving?1:0,phase:e.z*3,swing:e.cd<.35&&e.near?e.cd/.35:0,roar:e.flash>0});else human(e.look,{walk:e.moving?1:0,phase:e.z*3+(e.x||0),swing")
 # ---------- opções de música ----------
 rep("GT=S.gt||0;S.opt=Object.assign({vib:true,lefty:false,u:1},S.opt);","GT=S.gt||0;S.opt=Object.assign({vib:true,lefty:false,u:1,mus:true,mv:.6},S.opt);")
-rep("el('b','Tamanho dos botões');","el('button','Música: '+(S.opt.mus?'ligada':'desligada'),()=>{S.opt.mus=!S.opt.mus;musApply();save();menu('opt')});el('b','Volume da música');{const rv=el('div','',null,'row');[['Baixo',.25],['Médio',.6],['Alto',1]].forEach(([t,v])=>{const b=document.createElement('button');b.textContent=(S.opt.mv===v?'✓ ':'')+t;b.onclick=()=>{S.opt.mv=v;musApply();save();menu('opt')};rv.append(b)})}el('b','Tamanho dos botões');")
+s=s.replace("el('button','Controles',()=>menu('opt'))","el('button','Configurações',()=>menu('opt'))");s=s.replace("if(p==='opt'){el('h1','Controles');","if(p==='opt'){el('h1','Configurações');")
+rep("el('b','Tamanho dos botões');","el('button','Música: '+(S.opt.mus?'ligada':'desligada'),()=>{S.opt.mus=!S.opt.mus;musApply();save();menu('opt')});el('b','Volume da música: '+Math.round((S.opt.mv??.6)*100)+'%');{const r=document.createElement('input');r.type='range';r.min=0;r.max=100;r.value=Math.round((S.opt.mv??.6)*100);r.oninput=()=>{S.opt.mv=r.value/100;musApply();r.previousSibling.textContent='Volume da música: '+r.value+'%'};r.onchange=()=>save();m.append(r)}el('b','Tamanho dos botões');")
 # ---------- CSS / HTML ----------
 names=['jogar','personagem','frutas','espadas','minhasesp','vestiario','barcos','controles','minhasfrutas','todas','demo','inimigos','generic']
 css="/* skin */\n"+''.join(".pk-%s{background-image:url(%s)!important}"%(n,b64(A+'p_%s.jpg'%n,'image/jpeg')) for n in names)
@@ -67,6 +68,7 @@ css+="""#ctl button{border:0!important;box-shadow:none!important;background-colo
 #menu>button:active{filter:brightness(1.25)}
 #menu>button[class*=pk-]:not(.pk-generic){padding-left:23%}
 #menu>h1 img{width:100%;max-width:440px;display:block;margin:0 auto;border-radius:10px}
+#menu{touch-action:pan-y!important;overscroll-behavior:contain;padding-top:calc(16px + env(safe-area-inset-top))!important;padding-bottom:calc(70px + env(safe-area-inset-bottom))!important;-webkit-overflow-scrolling:touch}#menu *{touch-action:pan-y!important}body.inmenu #ctl{display:none}input[type=range]{width:100%;padding:0;height:34px;background:transparent;accent-color:#ffd23f}
 #splash{position:fixed;inset:0;z-index:50;background:#0b2238;display:flex;align-items:center;justify-content:center;transition:opacity .6s}#splash img{width:min(100vw,100vh);max-width:640px;border-radius:11%}#bt{font-size:calc(9px*var(--u))!important}#bp,#bs,#bw{font-size:calc(11px*var(--u))!important}
 """
 rep("</style>",css+"</style>")
@@ -76,10 +78,11 @@ LOGO=b64(A+'logo.jpg','image/jpeg');SPL=b64(A+'splash.jpg','image/jpeg')
 js="""
 // ---- visual, música e abertura ----
 const LOGOU='"""+LOGO+"""',SPLU='"""+SPL+"""';
-const PKM=[[/^(Jogar|Continuar)$/,'jogar'],[/^Personagem/,'personagem'],[/Loja de frutas/,'frutas'],[/Loja de espadas/,'espadas'],[/Minhas espadas/,'minhasesp'],[/Vestiário/,'vestiario'],[/Meus barcos/,'barcos'],[/^Controles/,'controles'],[/Minhas frutas/,'minhasfrutas'],[/Todas as/,'todas'],[/demonstra/i,'demo'],[/^Inimigos/,'inimigos']];
+const PKM=[[/^(Jogar|Continuar)$/,'jogar'],[/^Personagem/,'personagem'],[/Loja de frutas/,'frutas'],[/Loja de espadas/,'espadas'],[/Minhas espadas/,'minhasesp'],[/Vestiário/,'vestiario'],[/Meus barcos/,'barcos'],[/^Configura/,'controles'],[/Minhas frutas/,'minhasfrutas'],[/Todas as/,'todas'],[/demonstra/i,'demo'],[/^Inimigos/,'inimigos']];
 function skinMenu(){const m=document.getElementById('menu');for(const b of m.children){if(b.tagName==='BUTTON'&&!b.dataset.sk){b.dataset.sk=1;const t=b.textContent.trim(),f=PKM.find(x=>x[0].test(t));b.classList.add('pk-'+(f?f[1]:'generic'))}
  if(b.tagName==='H1'&&b.textContent==='levelspiece.io'&&!b.dataset.sk){b.dataset.sk=1;b.innerHTML='<img src="'+LOGOU+'">'}}}
 new MutationObserver(skinMenu).observe(document.getElementById('menu'),{childList:true});
+new MutationObserver(()=>document.body.classList.toggle('inmenu',document.getElementById('menu').style.display==='flex')).observe(document.getElementById('menu'),{attributes:true,attributeFilter:['style']});
 const MUSE=document.getElementById('mus');let musGo=false;
 function musApply(){try{MUSE.volume=S.opt.mv??.6;if(S.opt.mus===false)MUSE.pause();else if(musGo&&!document.hidden)MUSE.play().catch(()=>{})}catch(e){}}
 addEventListener('pointerdown',()=>{if(!musGo){musGo=true;musApply()}});
