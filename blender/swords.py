@@ -44,8 +44,8 @@ for i,n in enumerate(names):
     tris=sum(len(p.vertices)-2 for p in me.polygons)
     dm=o.modifiers.new('p','DECIMATE');dm.decimate_type='DISSOLVE';dm.angle_limit=.1;bpy.ops.object.modifier_apply(modifier='p')
     tris2=sum(len(p.vertices)-2 for p in me.polygons)
-    if tris2>900:
-        dm=o.modifiers.new('c','DECIMATE');dm.ratio=900/tris2;bpy.ops.object.modifier_apply(modifier='c')
+    if tris2>450:
+        dm=o.modifiers.new('c','DECIMATE');dm.ratio=450/tris2;bpy.ops.object.modifier_apply(modifier='c')
     for p in me.polygons:p.use_smooth=False
     t3=sum(len(p.vertices)-2 for p in me.polygons)
     wd=[max(v.co[k] for v in me.vertices)-min(v.co[k] for v in me.vertices) for k in range(3)]
