@@ -6,7 +6,7 @@ def hexc(c):return '#%02x%02x%02x'%tuple(int(max(0,min(1,v))**(1/2.2)*255+.5) fo
 def bake(name,ratio,pick,out):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=os.path.join(A,name+'.glb'))
-    arm=[o for o in bpy.data.objects if o.type=='ARMATURE'][0];me=[o for o in bpy.data.objects if o.type=='MESH'][0]
+    arm=[o for o in bpy.data.objects if o.type=='ARMATURE'][0];me=max([o for o in bpy.data.objects if o.type=='MESH'],key=lambda o:len(o.data.polygons))
     for o in bpy.data.objects:o.select_set(False)
     arm.data.pose_position='REST'
     dup=me.copy();dup.data=me.data.copy();bpy.context.collection.objects.link(dup)

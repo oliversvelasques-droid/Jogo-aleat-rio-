@@ -22,7 +22,7 @@ def pack(folder,names,tag,cols=8,gap=6):
         tris=sum(len(p.vertices)-2 for o in meshes for p in o.data.polygons)
         print('PACK',tag,i,n,'dim=(%.2f,%.2f,%.2f)'%tuple(mx[k]-mn[k] for k in range(3)),'min=(%.2f,%.2f,%.2f)'%tuple(mn),'tris',tris,'mats',len(set(m.name for o in meshes for m in o.data.materials)))
         root.location=((i%cols)*gap,-(i//cols)*gap,0)
-    export(base+'_'+tag+'.glb')
+    export(base+'_'+tag+'.glb',True)
     return MC
 names=sorted(f[:-4] for f in os.listdir(os.path.join(A,'cove')) if f.endswith('.glb'))
 pack('cove',names,'c')

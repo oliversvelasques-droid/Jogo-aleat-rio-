@@ -18,6 +18,7 @@ for i,n in enumerate(names):
     bpy.ops.object.select_all(action='DESELECT')
     for o in meshes:o.select_set(True)
     bpy.context.view_layer.objects.active=meshes[0]
+    bpy.ops.object.make_single_user(object=True,obdata=True,material=False,animation=False)
     bpy.ops.object.parent_clear(type='CLEAR_KEEP_TRANSFORM')
     bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
     if len(meshes)>1:bpy.ops.object.join()
@@ -50,7 +51,7 @@ for i,n in enumerate(names):
     wd=[max(v.co[k] for v in me.vertices)-min(v.co[k] for v in me.vertices) for k in range(3)]
     print('SW',i,n,'axis',ax,'dimold','(%.2f,%.2f,%.2f)'%tuple(dim),'w=(%.2f,%.2f)'%(wd[0],wd[1]),'tris',tris,tris2,t3,'mats',len(me.materials))
     o.name='x%d'%i;out.append(o)
-export(base+'.glb')
+export(base+'.glb',True)
 for i,o in enumerate(out):o.location=((i%10)*.7-3.2,-(i//10)*1.9,0)
 preview(base,[('all',(0,-9,2.4),(0,-1.6,.6),42)],bg=(.75,.85,.95,1),res=(1500,700))
 print('SWORDS OK',len(out))

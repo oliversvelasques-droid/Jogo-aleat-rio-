@@ -27,9 +27,10 @@ def bar(n,a,b,r,m,v=4):
     a=Vector(a);b=Vector(b);d=b-a
     bpy.ops.mesh.primitive_cylinder_add(vertices=v,radius=r,depth=d.length,location=(a+b)/2)
     o=bpy.context.object;o.name=n;o.rotation_euler=d.to_track_quat('Z','Y').to_euler();return finish(o,m)
-def export(path):
+def export(path,small=False):
     bpy.ops.object.select_all(action='SELECT')
-    bpy.ops.export_scene.gltf(filepath=path,export_format='GLB',use_selection=False)
+    if small:bpy.ops.export_scene.gltf(filepath=path,export_format='GLB',use_selection=False,export_normals=False,export_texcoords=False,export_cameras=False,export_lights=False)
+    else:bpy.ops.export_scene.gltf(filepath=path,export_format='GLB',use_selection=False)
 def preview(path,shots,bg=(.55,.78,1,1),water=None,res=(700,700)):
     sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=16;sc.cycles.device='CPU';sc.cycles.use_denoising=False
     sc.render.resolution_x,sc.render.resolution_y=res
