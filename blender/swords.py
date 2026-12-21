@@ -13,19 +13,17 @@ for i,n in enumerate(names):
     bpy.ops.import_scene.fbx(filepath=os.path.join(A,n+'.fbx'))
     new=[o for o in bpy.data.objects if o not in before]
     meshes=[o for o in new if o.type=='MESH']
-    for o in new:
-        if o.type!='MESH':o.select_set(False)
-    for o in meshes:
-        bakecolors(o,MC)
-        o.parent=None
+    for o in meshes:bakecolors(o,MC)
+    others=[o.name for o in new if o.type!='MESH']
     bpy.ops.object.select_all(action='DESELECT')
     for o in meshes:o.select_set(True)
     bpy.context.view_layer.objects.active=meshes[0]
+    bpy.ops.object.parent_clear(type='CLEAR_KEEP_TRANSFORM')
     bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
     if len(meshes)>1:bpy.ops.object.join()
     o=bpy.context.view_layer.objects.active
-    for e in new:
-        if e.type!='MESH' and e.name in bpy.data.objects:bpy.data.objects.remove(e)
+    for nm in others:
+        if nm in bpy.data.objects:bpy.data.objects.remove(bpy.data.objects[nm])
     me=o.data
     mn=[min(v.co[k] for v in me.vertices) for k in range(3)];mx=[max(v.co[k] for v in me.vertices) for k in range(3)]
     dim=[mx[k]-mn[k] for k in range(3)];ax=dim.index(max(dim))

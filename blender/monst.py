@@ -13,10 +13,13 @@ def bake(name,ratio,pick,out):
     for m in list(dup.modifiers):
         if m.type=='ARMATURE':dup.modifiers.remove(m)
     bpy.context.view_layer.objects.active=dup;dup.select_set(True)
-    if ratio<1:
-        dm=dup.modifiers.new('d','DECIMATE');dm.ratio=ratio;bpy.ops.object.modifier_apply(modifier='d')
-    # cor por face a partir da paleta
-    img,col=basecolor_img(dup.material_slots[0].material if dup.material_slots else None)
+    # cor por face a partir da paleta (qualquer nó de imagem do material)
+    mt=dup.material_slots[0].material if dup.material_slots else None
+    img=None;col=(.8,.8,.8)
+    if mt and mt.use_nodes:
+        for nd in mt.node_tree.nodes:
+            if nd.type=='TEX_IMAGE' and nd.image:img=nd.image
+    print('IMG',name,img.name if img else None,img.size[:] if img else None)
     uv=dup.data.uv_layers.active.data;fc=[]
     for p in dup.data.polygons:
         if img:
@@ -25,6 +28,13 @@ def bake(name,ratio,pick,out):
         else:c=col
         fc.append(hexc(c))
     mats=list(dict.fromkeys(fc))
+    dup.data.materials.clear()
+    for k in range(len(mats)):dup.data.materials.append(bpy.data.materials.new('k%d'%k))
+    for p,c in zip(dup.data.polygons,fc):p.material_index=mats.index(c)
+    import bmesh
+    bm=bmesh.new();bm.from_mesh(dup.data);bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-5);bm.to_mesh(dup.data);bm.free()
+    if ratio<1:
+        dm=dup.modifiers.new('d','DECIMATE');dm.ratio=ratio;bpy.ops.object.modifier_apply(modifier='d')
     am=dup.modifiers.new('a','ARMATURE');am.object=arm
     dup.parent=me.parent;dup.matrix_world=me.matrix_world
     me.hide_viewport=True;me.hide_render=True
@@ -36,12 +46,12 @@ def bake(name,ratio,pick,out):
     rest=snap();zmin=min(p.z for p in rest);cy=sum(p.y for p in rest)/len(rest);cx=sum(p.x for p in rest)/len(rest)
     print('MON',name,'dim',max(p.x for p in rest)-min(p.x for p in rest),max(p.y for p in rest)-min(p.y for p in rest),max(p.z for p in rest)-zmin,'tris',len(dup.data.polygons),'mats',mats,[a.name for a in bpy.data.actions])
     faces=[]
-    for p,c in zip(dup.data.polygons,fc):
+    for p in dup.data.polygons:
         vs=list(p.vertices)
-        for k in range(1,len(vs)-1):faces.append((vs[0],vs[k],vs[k+1],mats.index(c)))
+        for k in range(1,len(vs)-1):faces.append((vs[0],vs[k],vs[k+1],p.material_index))
     frames={}
     for an,(act,nf) in pick.items():
-        a=[x for x in bpy.data.actions if x.name.endswith(act)][0]
+        a=[x for x in bpy.data.actions if x.name.startswith(act)][0]
         arm.animation_data_create();arm.animation_data.action=a
         f0,f1=int(a.frame_range[0]),int(a.frame_range[1]);arr=[]
         for k in range(nf):
@@ -54,6 +64,6 @@ def bake(name,ratio,pick,out):
     data['p']=base64.b64encode(struct.pack('<%dh'%len(allp),*allp)).decode()
     json.dump(data,open(out,'w'));print('DINO',name,'verts',len(rest),'faces',len(faces),data['anims'],'bytes',os.path.getsize(out))
 P={'idle':('Idle',8),'walk':('Walk',10),'attack':('Attack',10),'death':('Death',8)}
-bake('Wolf',.55,P,base+'_wolf.json')
+bake('Wolf',.6,P,base+'_wolf.json')
 bake('Slime',1,P,base+'_slime.json')
-bake('Mimic',.7,P,base+'_mimic.json')
+bake('Mimic',.75,P,base+'_mimic.json')
