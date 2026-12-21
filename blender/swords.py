@@ -52,6 +52,6 @@ for i,n in enumerate(names):
     print('SW',i,n,'axis',ax,'dimold','(%.2f,%.2f,%.2f)'%tuple(dim),'w=(%.2f,%.2f)'%(wd[0],wd[1]),'tris',tris,tris2,t3,'mats',len(me.materials))
     o.name='x%d'%i;out.append(o)
 export(base+'.glb',True)
-for i,o in enumerate(out):o.location=((i%10)*.7-3.2,-(i//10)*1.9,0)
-preview(base,[('all',(0,-9,2.4),(0,-1.6,.6),42)],bg=(.75,.85,.95,1),res=(1500,700))
+for i,o in enumerate(out):o.location=((i%10)*.8-3.6,0,-(i//10)*1.6+1.6)
+preview(base,[('all',(0,-13,.2),(0,0,.2),55)],bg=(.28,.34,.44,1),res=(1600,1000))
 print('SWORDS OK',len(out))

@@ -64,6 +64,6 @@ def bake(name,ratio,pick,out):
     data['p']=base64.b64encode(struct.pack('<%dh'%len(allp),*allp)).decode()
     json.dump(data,open(out,'w'));print('DINO',name,'verts',len(rest),'faces',len(faces),data['anims'],'bytes',os.path.getsize(out))
 P={'idle':('Idle',8),'walk':('Walk',10),'attack':('Attack',10),'death':('Death',8)}
-bake('Wolf',.6,P,base+'_wolf.json')
-bake('Slime',1,P,base+'_slime.json')
-bake('Mimic',.75,P,base+'_mimic.json')
+bake('Wolf',.42,P,base+'_wolf.json')
+bake('Slime',.55,P,base+'_slime.json')
+bake('Mimic',.45,P,base+'_mimic.json')
