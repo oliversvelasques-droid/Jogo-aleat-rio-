@@ -26,6 +26,3 @@ def pack(folder,names,tag,cols=8,gap=6):
     return MC
 names=sorted(f[:-4] for f in os.listdir(os.path.join(A,'cove')) if f.endswith('.glb'))
 pack('cove',names,'c')
-sw=sorted((f[:-4] for f in os.listdir(os.path.join(A,'swordtember')) if f.endswith('.glb')),key=lambda s:int(s.split('-')[0]))
-pack('swordtember',sw,'s',cols=10,gap=3)
-preview(base+'_sw',[('all',(14,-26,10),(14,-5,1),60)],bg=(.7,.8,.9,1),res=(1200,700))
