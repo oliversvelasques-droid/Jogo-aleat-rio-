@@ -24,6 +24,9 @@ for i,(n,sc,gp) in enumerate(LIST):
     for v in o.data.vertices:v.co=(v.co.x*sc,v.co.y*sc,(v.co.z-gz)*sc)
     o.location=(0,0,0);o.rotation_euler=(0,0,0);o.scale=(1,1,1)
     o.name='w%d'%i;objs.append(o)
+    bpy.context.view_layer.objects.active=o
+    dm=o.modifiers.new('p','DECIMATE');dm.decimate_type='DISSOLVE';dm.angle_limit=.12
+    bpy.ops.object.modifier_apply(modifier='p')
     for p in o.data.polygons:p.use_smooth=False
 base_prev=base
 export(base+'.glb')
