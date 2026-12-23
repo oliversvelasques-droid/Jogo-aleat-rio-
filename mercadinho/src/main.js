@@ -122,10 +122,7 @@ function buildWorld(){
   wallRun('GreyPlaster',-6.2,-5.3,6.2,-5.3,1,.0);
   // front: low base + glass, door gap x -1.5..-.3
   const bm=mat(0x303338,tex('Plaster_02.jpg',3,.5));
-  box(4.5,.9,.2,bm,-3.75,.45,W.z1,true); box(10.5-4.5-1.2+0.0,.9,.2,bm,2.7+.0,.45,W.z1,false);
-  box(.9,.9,.2,bm,-.9,.45,W.z1); // under door? keep door open -> remove below
-  scene.children.pop();
-  box(7.5,.9,.2,bm,2.25,.45,W.z1,true);
+  box(4.5,.9,.2,bm,-3.75,.45,W.z1,true); box(6.3,.9,.2,bm,2.85,.45,W.z1,true);
   glass=new THREE.Mesh(new THREE.BoxGeometry(12,1.7,.05),new THREE.MeshBasicMaterial({color:0x6a8aa0,transparent:true,opacity:.16,depthWrite:false}));
   glass.position.set(0,1.75,W.z1);scene.add(glass);
   box(12,.5,.2,bm,0,2.75,W.z1);
@@ -501,9 +498,9 @@ function tick(dt){
   if(chase){
     chase.mixer.update(dt);const dx=P.x-chase.g.position.x,dz=P.z-chase.g.position.z,d=Math.hypot(dx,dz);
     const sp=2.55+Math.min(.5,(G.t-270)/180);
-    let nx=chase.g.position.x+dx/d*sp*dt,nz=chase.g.position.z+dz/d*sp*dt;
-    if(!collide(nx,chase.g.position.z))chase.g.position.x=nx;else chase.g.position.z+=Math.sign(dz||1)*sp*dt;
-    if(!collide(chase.g.position.x,nz))chase.g.position.z=nz;else chase.g.position.x+=Math.sign(dx||1)*sp*dt;
+    const base=Math.atan2(dx,dz);let moved=false;
+    for(const off of [0,.5,-.5,1,-1,1.6,-1.6]){const ang=base+off;const nx=chase.g.position.x+Math.sin(ang)*sp*dt,nz=chase.g.position.z+Math.cos(ang)*sp*dt;
+      if(!collide(nx,nz)){chase.g.position.x=nx;chase.g.position.z=nz;moved=true;break;}}
     chase.g.rotation.y=Math.atan2(dx,dz);
     ['lowerarm_l','lowerarm_r'].forEach(b=>{if(chase.bones[b])chase.bones[b].scale.setScalar(1.6);});
     if(d<.9){gameOver('Ele te alcançou. Você era a quinta noite.');}
