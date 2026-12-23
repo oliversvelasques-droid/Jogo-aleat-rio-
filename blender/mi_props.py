@@ -23,6 +23,22 @@ for o in keep:
     o.location=(0,0,0)
     for p in me.polygons:p.use_smooth=False
 print('PROPS',len(keep),sorted(o.name for o in keep))
+TD=os.path.join(root,'mercadinho/assets/All/Textures')
+files={os.path.splitext(f)[0].lower():f for f in os.listdir(TD)}
+used=set()
+for o in keep:
+    for m in o.data.materials:
+        if m and m.use_nodes:
+            for n in m.node_tree.nodes:
+                if n.type=='TEX_IMAGE' and n.image:used.add(n.image)
+for im in used:
+    stem=os.path.splitext(im.name.split('.001')[0])[0].lower()
+    f=files.get(stem)
+    if f:
+        im.filepath=os.path.join(TD,f);im.source='FILE';im.reload()
+        if im.size[0]>128:im.scale(128,128)
+        im.pack()
+    else:print('NOTEX',im.name)
 bad=[(i.name,i.size[:]) for i in bpy.data.images if i.size[0]==0]
 print('IMGS bad',bad,'ok',[(i.name,i.size[:]) for i in bpy.data.images][:5])
 bpy.ops.export_scene.gltf(filepath=base+'.glb',export_format='GLB',export_normals=False,export_cameras=False,export_lights=False,export_apply=True,export_image_format='AUTO')
